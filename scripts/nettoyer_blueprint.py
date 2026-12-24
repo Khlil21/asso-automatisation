@@ -38,6 +38,8 @@ MOTIFS = [
     ("téléphone", re.compile(r"(?<!\d)(?:\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}(?!\d)"), "TELEPHONE"),
     ("base Airtable", re.compile(r"\bapp[A-Za-z0-9]{14}\b"), "ID_BASE_AIRTABLE"),
     ("ligne Airtable", re.compile(r"\brec[A-Za-z0-9]{14}\b"), "ID_LIGNE_AIRTABLE"),
+    ("table Airtable", re.compile(r"\btbl[A-Za-z0-9]{14}\b"), "ID_TABLE_AIRTABLE"),
+    ("champ Airtable", re.compile(r"\bfld[A-Za-z0-9]{14}\b"), "ID_CHAMP_AIRTABLE"),
 ]
 
 

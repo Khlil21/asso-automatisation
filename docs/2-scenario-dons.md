@@ -108,7 +108,7 @@ Le total du donateur doit alors afficher 30 €.
 
 ## Publier sur GitHub
 
-1. Dans Make, menu à trois points, **Export blueprint**. Crée un dossier `prive/` dans le projet et range le fichier dedans : Git l'ignore.
+1. Dans la liste des scénarios de Make, ouvre le menu à trois points de la ligne, puis **Export blueprint**. Crée un dossier `prive/` dans le projet et range le fichier dedans : Git l'ignore.
 2. Nettoie-le :
 
 ```bash

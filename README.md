@@ -46,7 +46,14 @@ Le formulaire de distribution et le bilan mensuel sont prévus, pas encore const
 - `docs/` : construction pas à pas
 - `emails/` : email de remerciement, à coller dans le module Brevo de Make
 - `exemples/` : notifications HelloAsso fictives, pour tester sans vrai don
-- `make/` : scénarios exportés et nettoyés, à importer dans Make (à venir)
+- `make/dons.blueprint.json` : le scénario Dons, exporté et nettoyé
 - `scripts/nettoyer_blueprint.py` : retire les identifiants et données personnelles d'un export Make avant publication
 
 Le dépôt ne contient ni clé, ni donnée réelle.
+
+## Réutiliser le scénario
+
+1. Crée la base Airtable en suivant l'étape 1.
+2. Dans Make, crée un scénario, puis importe `make/dons.blueprint.json` avec **Import blueprint**.
+3. Dans chaque module, choisis tes propres connexions. Dans le premier, crée un webhook.
+4. Remplace les repères : `<ID_BASE_AIRTABLE>`, `<ID_TABLE_AIRTABLE>` et `<EMAIL>`. Dans le dernier module, choisis la table Dons et mets « Remerciement envoyé » à `true`.

@@ -1,0 +1,243 @@
+{
+  "name": "Asso - Dons HelloAsso",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Notification HelloAsso"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "airtable:bulkUpsertRecords",
+      "version": 3,
+      "parameters": {},
+      "filter": {
+        "name": "Don validé uniquement",
+        "conditions": [
+          [
+            {
+              "a": "{{1.eventType}}",
+              "b": "Payment",
+              "o": "text:equal"
+            },
+            {
+              "a": "{{1.data.state}}",
+              "b": "Authorized",
+              "o": "text:equal"
+            },
+            {
+              "a": "{{1.data.order.formType}}",
+              "b": "Donation",
+              "o": "text:equal"
+            },
+            {
+              "a": "{{1.data.payer.email}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "base": "<ID_BASE_AIRTABLE>",
+        "table": "<ID_TABLE_AIRTABLE>",
+        "select": "map",
+        "records": [
+          {
+            "record": [
+              {
+                "id": "Email",
+                "type": "text",
+                "value": "{{lower(1.data.payer.email)}}"
+              },
+              {
+                "id": "Prénom",
+                "type": "text",
+                "value": "{{1.data.payer.firstName}}"
+              },
+              {
+                "id": "Nom",
+                "type": "text",
+                "value": "{{1.data.payer.lastName}}"
+              }
+            ]
+          }
+        ],
+        "typecast": false,
+        "useColumnId": false,
+        "fieldsToMergeOn": [
+          "Email"
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Enregistrer le donateur"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "airtable:bulkUpsertRecords",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "base": "<ID_BASE_AIRTABLE>",
+        "table": "<ID_TABLE_AIRTABLE>",
+        "select": "map",
+        "records": [
+          {
+            "record": [
+              {
+                "id": "ID paiement",
+                "type": "text",
+                "value": "{{toString(1.data.id)}}"
+              },
+              {
+                "id": "Donateur",
+                "type": "multiple",
+                "value": [
+                  "{{2.id}}"
+                ]
+              },
+              {
+                "id": "Montant",
+                "type": "number",
+                "value": "{{1.data.amount / 100}}"
+              },
+              {
+                "id": "Date",
+                "type": "text",
+                "value": "{{formatDate(1.data.date; \"YYYY-MM-DD\"; \"Europe/Paris\")}}"
+              },
+              {
+                "id": "ID commande",
+                "type": "text",
+                "value": "{{toString(1.data.order.id)}}"
+              },
+              {
+                "id": "Échéance",
+                "type": "number",
+                "value": "{{1.data.installmentNumber}}"
+              },
+              {
+                "id": "Attestation",
+                "type": "text",
+                "value": "{{1.data.paymentReceiptUrl}}"
+              }
+            ]
+          }
+        ],
+        "typecast": false,
+        "useColumnId": false,
+        "fieldsToMergeOn": [
+          "ID paiement"
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Enregistrer le don"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "sendinblue:SendEmail",
+      "version": 2,
+      "parameters": {},
+      "filter": {
+        "name": "Pas encore remercié, première échéance",
+        "conditions": [
+          [
+            {
+              "a": "{{3.`Remerciement envoyé`}}",
+              "o": "notexist"
+            },
+            {
+              "a": "{{1.data.installmentNumber}}",
+              "b": "1",
+              "o": "number:equal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "to": [
+          {
+            "name": "{{1.data.payer.firstName}} {{1.data.payer.lastName}}",
+            "email": "{{1.data.payer.email}}"
+          }
+        ],
+        "sender": {
+          "name": "Et s'ils avaient faim",
+          "email": "<EMAIL>"
+        },
+        "replyTo": {
+          "name": "Et s'ils avaient faim",
+          "email": "<EMAIL>"
+        },
+        "subject": "Merci, votre don est bien arrivé",
+        "htmlContent": "<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Merci, votre don est bien arrivé</title></head><body style=\"margin:0;padding:0;background-color:#ffffff;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"center\" style=\"padding:32px 20px;\"><table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;max-width:560px;\"><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#222222;\"><p style=\"margin:0 0 16px;\">Bonjour {{escapeHTML(1.data.payer.firstName)}},</p><p style=\"margin:0 0 16px;\">Votre don de {{replace(formatNumber(1.data.amount / 100; 2; \",\"; \" \"); \",00\"; \"\")}} € vient d'arriver. Merci.</p><p style=\"margin:0 0 16px;\">Nous sommes une petite équipe bénévole. Nous récupérons des invendus à Paris et nous les distribuons, sous forme de repas et de colis, à des personnes qui vivent à la rue. Votre don sert à ces distributions.</p><p style=\"margin:0 0 16px;\"><a href=\"{{1.data.paymentReceiptUrl}}\" style=\"color:#1a5fb4;\">Télécharger votre attestation de paiement</a></p><p style=\"margin:0 0 16px;\">Une question ? Répondez simplement à cet email.</p><p style=\"margin:0;\">Khalil, pour l'équipe d'Et s'ils avaient faim</p></td></tr></table></td></tr></table></body></html>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Envoyer le merci"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "airtable:ActionUpdateRecords",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "id": "{{3.id}}",
+        "base": "<ID_BASE_AIRTABLE>",
+        "table": "<ID_TABLE_AIRTABLE>",
+        "record": {
+          "<ID_CHAMP_AIRTABLE>": true
+        },
+        "typecast": false,
+        "useColumnId": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0,
+          "name": "Cocher Remerciement envoyé"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": true,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu2.make.com",
+    "notes": []
+  }
+}
