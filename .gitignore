@@ -1,0 +1,10 @@
+# Tout ce qui est réel reste ici, jamais sur GitHub :
+# exports Make bruts, exports de donateurs, clés d'API.
+prive/
+.env
+*.csv
+*.xlsx
+
+# Fichiers système
+.DS_Store
+__pycache__/

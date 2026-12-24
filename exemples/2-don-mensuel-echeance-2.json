@@ -1,0 +1,54 @@
+{
+  "data": {
+    "order": {
+      "id": 900002,
+      "date": "2027-01-10T09:00:00+01:00",
+      "formSlug": "1",
+      "formType": "Donation",
+      "organizationName": "Association de test",
+      "organizationSlug": "association-de-test",
+      "organizationType": "Association1901",
+      "organizationIsUnderColucheLaw": false,
+      "formName": "Faire un don",
+      "meta": {
+        "createdAt": "2027-01-10T09:00:00+01:00",
+        "updatedAt": "2027-02-10T06:00:00+01:00"
+      },
+      "isAnonymous": false,
+      "isAmountHidden": false
+    },
+    "payer": {
+      "email": "REMPLACE_PAR_TON_EMAIL",
+      "address": "1 rue de l'Exemple",
+      "city": "Paris",
+      "zipCode": "75009",
+      "country": "FRA",
+      "firstName": "Camille",
+      "lastName": "Exemple"
+    },
+    "items": [
+      {
+        "shareAmount": 1000,
+        "shareItemAmount": 1000,
+        "id": 900002,
+        "amount": 1000,
+        "type": "Donation",
+        "state": "Processed"
+      }
+    ],
+    "cashOutState": "Transfered",
+    "paymentReceiptUrl": "https://example.org/attestation/800003",
+    "id": 800003,
+    "amount": 1000,
+    "date": "2027-02-10T06:00:00+01:00",
+    "paymentMeans": "Card",
+    "installmentNumber": 2,
+    "state": "Authorized",
+    "meta": {
+      "createdAt": "2027-01-10T09:00:00+01:00",
+      "updatedAt": "2027-02-10T06:00:00+01:00"
+    },
+    "refundOperations": []
+  },
+  "eventType": "Payment"
+}

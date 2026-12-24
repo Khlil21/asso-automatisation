@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci, votre don est bien arrivé</title>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td align="center" style="padding:32px 20px;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
+<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#222222;">
+<p style="margin:0 0 16px;">Bonjour {{escapeHTML(1.data.payer.firstName)}},</p>
+<p style="margin:0 0 16px;">Votre don de {{replace(formatNumber(1.data.amount / 100; 2; ","; " "); ",00"; "")}} € vient d'arriver. Merci.</p>
+<p style="margin:0 0 16px;">Nous sommes une petite équipe bénévole. Nous récupérons des invendus à Paris et nous les distribuons, sous forme de repas et de colis, à des personnes qui vivent à la rue. Votre don sert à ces distributions.</p>
+<p style="margin:0 0 16px;"><a href="{{1.data.paymentReceiptUrl}}" style="color:#1a5fb4;">Télécharger votre attestation de paiement</a></p>
+<p style="margin:0 0 16px;">Une question ? Répondez simplement à cet email.</p>
+<p style="margin:0;">Khalil, pour l'équipe d'Et s'ils avaient faim</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

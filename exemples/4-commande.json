@@ -1,0 +1,72 @@
+{
+  "data": {
+    "payer": {
+      "email": "REMPLACE_PAR_TON_EMAIL",
+      "address": "1 rue de l'Exemple",
+      "city": "Paris",
+      "zipCode": "75009",
+      "country": "FRA",
+      "firstName": "Camille",
+      "lastName": "Exemple"
+    },
+    "items": [
+      {
+        "payments": [
+          {
+            "id": 800001,
+            "shareAmount": 2000
+          }
+        ],
+        "priceCategory": "Pwyw",
+        "id": 900001,
+        "amount": 2000,
+        "type": "Donation",
+        "state": "Processed"
+      }
+    ],
+    "payments": [
+      {
+        "items": [
+          {
+            "shareAmount": 2000,
+            "shareItemAmount": 2000,
+            "id": 900001,
+            "amount": 2000,
+            "type": "Donation",
+            "state": "Processed"
+          }
+        ],
+        "paymentReceiptUrl": "https://example.org/attestation/800001",
+        "id": 800001,
+        "amount": 2000,
+        "date": "2027-01-05T14:11:15+01:00",
+        "paymentMeans": "Card",
+        "installmentNumber": 1,
+        "state": "Authorized",
+        "meta": {
+          "createdAt": "2027-01-05T14:10:49+01:00",
+          "updatedAt": "2027-01-05T14:11:15+01:00"
+        },
+        "refundOperations": []
+      }
+    ],
+    "amount": {
+      "total": 2000,
+      "vat": 0,
+      "discount": 0
+    },
+    "id": 900001,
+    "date": "2027-01-05T14:11:15+01:00",
+    "formSlug": "1",
+    "formType": "Donation",
+    "organizationName": "Association de test",
+    "organizationSlug": "association-de-test",
+    "meta": {
+      "createdAt": "2027-01-05T14:10:49+01:00",
+      "updatedAt": "2027-01-05T14:11:15+01:00"
+    },
+    "isAnonymous": false,
+    "isAmountHidden": false
+  },
+  "eventType": "Order"
+}
